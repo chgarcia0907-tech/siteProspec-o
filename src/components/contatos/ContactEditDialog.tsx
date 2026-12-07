@@ -38,7 +38,7 @@ import {
   type Holidays,
   type Offsets,
 } from "@/lib/cadencia";
-import { statusOptions } from "@/lib/contatos";
+import { CONTACT_STATUSES } from "@/lib/contatos";
 import type { Company } from "@/lib/empresas";
 import { contactPersona } from "@/lib/personas";
 import { cn } from "@/lib/utils";
@@ -246,7 +246,7 @@ export function ContactEditDialog({
                   </SelectValue>
                 </SelectTrigger>
                 <SelectContent>
-                  {statusOptions(status).map((s) => (
+                  {CONTACT_STATUSES.map((s) => (
                     <SelectItem key={s} value={s}>
                       {STATUS_LABEL[s]}
                     </SelectItem>
