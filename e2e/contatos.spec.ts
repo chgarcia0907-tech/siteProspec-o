@@ -138,7 +138,7 @@ test.describe("Contatos", () => {
     });
   });
 
-  test("a situação do contato não oferece 'descartado'", async ({ page }) => {
+  test("a situação do contato oferece 'descartado'", async ({ page }) => {
     await page.goto("/contatos");
     await page.getByRole("button", { name: "Editar Bruno Lima" }).click();
     await page
@@ -146,7 +146,7 @@ test.describe("Contatos", () => {
       .getByRole("combobox", { name: "Situação" })
       .click();
     await expect(page.getByRole("option", { name: "Respondeu" })).toBeVisible();
-    await expect(page.getByRole("option", { name: "Descartado" })).toHaveCount(0);
+    await expect(page.getByRole("option", { name: "Descartado" })).toBeVisible();
   });
 
   test("desfazer uma etapa do funil pede confirmação", async ({ page }) => {
